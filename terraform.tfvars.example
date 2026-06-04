@@ -1,0 +1,56 @@
+aws_region  = "us-east-1"
+environment = "prod"
+project_name = "platform"
+
+cluster_name       = "prod-eks-01"
+kubernetes_version = "1.29"
+
+# Private subnets across at least two AZs (replace with your subnet IDs)
+subnet_ids = [
+  "subnet-aaaaaaaa",
+  "subnet-bbbbbbbb",
+  "subnet-cccccccc",
+]
+
+endpoint_public_access  = false
+endpoint_private_access = true
+public_access_cidrs     = []
+
+# Optional: CMK for secrets encryption
+# encryption_kms_key_arn = "arn:aws:kms:us-east-1:123456789012:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+enabled_cluster_log_types = ["api", "audit", "authenticator"]
+
+node_group_name = "workers"
+instance_types  = ["m6i.large"]
+capacity_type   = "ON_DEMAND"
+disk_size       = 50
+desired_size    = 3
+min_size        = 2
+max_size        = 10
+
+node_labels = {
+  "node.kubernetes.io/role" = "worker"
+}
+
+# Pin addon versions in production (null = latest compatible)
+# vpc_cni_version    = "v1.16.0-eksbuild.1"
+# kube_proxy_version = "v1.29.0-eksbuild.1"
+# coredns_version    = "v1.11.1-eksbuild.4"
+
+# Example IRSA for AWS Load Balancer Controller
+# irsa_roles = [
+#   {
+#     role_name            = "prod-eks-alb-controller"
+#     namespace            = "kube-system"
+#     service_account_name = "aws-load-balancer-controller"
+#     policy_arns          = []
+#     inline_policy_json   = file("${path.module}/policies/alb-controller.json")
+#   },
+# ]
+
+common_tags = {
+  Owner       = "platform-team"
+  CostCenter  = "engineering"
+  Terraform   = "true"
+}
